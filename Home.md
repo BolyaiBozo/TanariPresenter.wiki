@@ -1,6 +1,6 @@
 # Tanári prezenter ESP32-S3-mal
 
-Bluetooth-os diavetítő-távirányító tanároknak. Billentyűzetként és egérként jelentkezik be a számítógépre, ezért **nem kell hozzá program**, csak párosítani kell. PowerPointtal, Google Diákkal és PDF-fel is használható.
+Bluetooth-os diavetítő-távirányító tanároknak és bemutatókon előadóknak. Billentyűzetként és egérként jelentkezik be a számítógépre, ezért -nem kell hozzá külön program-, csak párosítani kell. PowerPointtal, Google Diákkal és PDF-fel is használható.
 
 ![A prezenter összerakva](images/prezenter-osszerakva.png)
 
@@ -55,13 +55,13 @@ Bluetooth-os diavetítő-távirányító tanároknak. Billentyűzetként és eg�
 |---|---|
 | ESP32-S3 N16R8 fejlesztőlap, 2 × 20 tüske | 57 × 28 mm, kamera- és microSD-foglalattal |
 | MPU-6050 modul (GY-521) | 21 × 16 mm, utángyártott chippel is jó |
-| 3 db Cherry MX kompatibilis kapcsoló, sapkával | tanterembe csendes típus ajánlott |
-| 12 × 12 × 8,5 mm-es nyomógomb, kerek sapkával | ez a Mutató gomb |
+| 3 db Cherry MX kompatibilis kapcsoló, bill.kupakkal |  |
+| 12 × 12 × 8,5 mm-es nyomógomb, kerek kupakkal | ez a Mutató gomb |
 | KCD11 főkapcsoló | kivágás: 13,5 × 8,5 mm |
 | 2 × AA elemtartó, egymás melletti, vezetékes | a terv 58 × 31 × 16 mm-rel számol |
 | Fix 5 V-os feszültségnövelő | 2 V-ról is induljon, ne kapcsoljon le kis terhelésnél |
 | 470 µF-os kondenzátor, legalább 10 V-os | az 5 V és a GND közé |
-| M3 × 10 recés fejű csavar és anya | ez fogja össze a házat |
+| M3 × 10  csavar és anya | ez fogja össze a házat |
 | 2 db M2,5 × 10 süllyesztett önmetsző csavar | az elülső kupakhoz |
 
 Ceruzaelem és tölthető (NiMH) AA akku is jó bele. A becsült üzemidő 8–10 óra, ezt még nem mértük ki.
@@ -92,18 +92,15 @@ flowchart LR
 ```
 
 > ⚠️ **Fontos**
-> - A lap USB-jét csak kikapcsolt főkapcsolónál, kivett elemekkel dugd be.
-> - Mielőtt a lapra kötöd, mérd meg, hogy a feszültségnövelő tényleg kb. 5 V-ot ad-e, és jó-e a polaritás.
-> - Bekapcsolás előtt ellenőrizd, hogy nincs-e zárlat a 3V3 és a GND, illetve az 5V és a GND között.
-> - A tüskéknél mindig a lapra nyomtatott feliratot nézd.
-> - Az elemeket ne a házban töltsd.
+> - A DEvBoard USB-jét csak kikapcsolt főkapcsolónál, kivett elemekkel használható.
+> - Az elemeket csak kivéve lehet tölteni.
 
 ## Program feltöltése
 
-A program: `s3_prezenter_v5.ino`. Külön könyvtár nem kell hozzá.
+A program: `s3_prezenter_v5.ino`.
 
-1. Az Arduino IDE Boards Managerében telepítsd az **esp32 (Espressif Systems) 3.3.12** csomagot. A 4.x változattal ez a kód nem fordul le.
-2. A **Tools** menüben állítsd be:
+1. Az Arduino IDE Boards Managerében az **esp32 (Espressif Systems) 3.3.12** csomagot kell telepíteni.
+2. A **Tools** menüben beállítandók:
 
    | Beállítás | Érték |
    |---|---|
@@ -152,12 +149,6 @@ A kész ház kb. **168 × 46 × 34 mm**, billentyűsapkákkal kb. 46 mm magas. A
 
 Számítás szerint a 3,2 mm-es háló PETG-ből becsülten megfelel a leejtésnél várt hajlításnak. Ez a rétegek jó tapadásán múlik, valódi ejtéspróba még nem volt. A sima PLA ridegebb, erre a becslés nem érvényes.
 
-**Nyomtatás előtt mérd le:**
-
-- a tüskék hosszát a panel aljától (a terv 8 mm-rel számol),
-- az elemtartót és a feszültségnövelőt,
-- hogy a lap alján, középen van-e 21 mm szabad hely a gyrónak az SD-foglalat és a táp között.
-
 ## Összeszerelés
 
 1. Töltsd fel a programot, és próbáld ki a gombokat még ház nélkül.
@@ -166,7 +157,7 @@ Számítás szerint a 3,2 mm-es háló PETG-ből becsülten megfelel a leejtésn
 4. Pattintsd a három kapcsolót a gombsorba, és kösd be őket. Hagyj pár centi tartalékot a vezetékeken.
 5. Tedd a vázba a lapot, a Mutató gombot, a főkapcsolót, a feszültségnövelőt és az elemtartót.
 6. Csavarozd fel az elülső kupakot.
-7. Csúsztasd a vázat a külső hálóba, és hátul húzd meg a recés fejű csavart.
+7. Csúsztasd a vázat a külső hálóba, és hátul húzd meg az M3-as csavart.
 
 **Elemcsere:** kapcsold ki, tekerd ki a hátsó csavart, húzd ki elöl a vázat, cseréld ki a két elemet, majd told vissza és csavard be.
 
@@ -174,9 +165,6 @@ Számítás szerint a 3,2 mm-es háló PETG-ből becsülten megfelel a leejtésn
 
 | Jelenség | Megoldás |
 |---|---|
-| Nem látszik a Bluetooth-listában | Nézd meg a Serial Monitort: ha nincs ott a `Párosítható` sor, a program nem indult el |
-| `Gyro: NEM válaszol` | Ellenőrizd a 3V3, GND, SDA és SCL vezetéket. A gombok gyro nélkül is működnek |
 | A monitor kiírja, hogy `Elküldve`, de a dia nem lapoz | Kattints bele egyszer a vetítésbe |
 | Kettőt lapoz egy nyomásra | Pergő érintkező; ellenőrizd a forrasztást |
 | Elemről újraindul | Gyenge elem, vagy hiányzik a 470 µF-os kondenzátor |
-| Nem fordul le | Ellenőrizd, hogy az esp32 csomag 3.3.x-es-e |
